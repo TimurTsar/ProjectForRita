@@ -1,4 +1,5 @@
 #Project for Rita, 2026. Design was made by Claude, logical part was made by engineers. The project is open source, you can find it on GitHub.
+
 from kivy.app import App
 from kivy.core.window import Window
 from kivy.factory import Factory
@@ -11,10 +12,11 @@ from kivy.uix.floatlayout import FloatLayout
 from kivy.uix.widget import Widget
 from kivy.utils import get_color_from_hex, platform
 
-# ── Инженерам: станции и направления меняются здесь ──
+
+# For engineers: directions are changing here ──
 STATIONS = ["Покровская", "Проспект Свободы", "Заводская",
             "Металлургов", "Метростроителей", "Вокзальная"]
-CLOSED = {"Заводская", 'Металлургов'}  # поезда проезжают без остановки
+CLOSED = {"Заводская", 'Металлургов'}  # trains are not stopping at these stations, so they are disabled in the UI
 DIRECTIONS = ["К Покровской", "К Вокзальной"]
 
 KV = """
@@ -250,13 +252,7 @@ class Root(FloatLayout):
     def on_refresh(self):
         pass
 
-    def on_station(self, name):
-        pass
-
-    def on_direction(self, name):
-        pass
-
-
+    
 class ForRitaApp(App):
     title = "For Rita"
 
